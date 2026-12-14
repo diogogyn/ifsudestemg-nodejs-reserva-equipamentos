@@ -5,7 +5,7 @@
  */
 
 var app = require('../app');
-var debug = require('debug')('ifsudestemg-nodejs-reserva-equipamentos:server');
+var debug = require('debug')('notas:server');
 var http = require('http');
 
 /**

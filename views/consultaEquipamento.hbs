@@ -1,0 +1,28 @@
+<h2 class="titulo">Detalhes do Equipamento:</h2>
+<br>
+<p><b>{{equipamento.nome}}</b></p>
+<p><b>Categoria: </b>{{equipamento.categoria}}</p>
+<p><b>Disponibilidade: </b>{{equipamento.quantidade_disponivel}}</p>
+<hr>
+<p><b>Detalhes</b></p>
+<ul>
+    {{#each equipamento.detalhes}}
+        <li><b>{{@key}}:</b> {{this}}</li>
+    {{/each}}
+</ul>
+<hr>
+<a href="/">
+    <button type="button" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Voltar
+    </button>
+</a>
+<a href="/equipamento/altera/{{equipamento._id}}">
+    <button type="button" class="btn btn-primary">
+        <i class="bi bi-pencil-square"></i> Alterar quantidade
+    </button>
+</a>
+<a href="/reserva/cria/{{equipamento._id}}">
+    <button type="button" class="btn btn-success">
+        <i class="bi bi-calendar-plus"></i> Reservar
+    </button>
+</a>

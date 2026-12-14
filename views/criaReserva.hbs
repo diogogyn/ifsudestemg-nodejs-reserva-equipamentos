@@ -1,0 +1,42 @@
+<h2 class="titulo">Realização de Reserva:</h2>
+<br>
+<p><b>{{equipamento.nome}}</b></p>
+<p><b>Categoria: </b>{{equipamento.categoria}}</p>
+<p><b>Disponibilidade: </b>{{equipamento.quantidade_disponivel}}</p>
+<hr>
+{{#if equipamento.quantidade_disponivel}}
+    <form method='POST' action='/reserva/cria/{{equipamento._id}}' class="row">
+        <div class="col-sm-12 mb-3">
+            <label for="data_uso" class="form-label">Data de uso</label>
+            <input type='date' name='data_uso' class="form-control" required/>
+        </div>
+        <div class="col-sm-12 mb-3">
+            <label for="periodo" class="form-label">Período</label>
+            <select name='periodo' class="form-select">
+                <option value="MANHA">Manhã</option>
+                <option value="TARDE">Tarde</option>
+                <option value="NOITE">Noite</option>
+            </select>
+        </div>
+        <div class="col-sm-12 mb-3">
+            <label for="quantidade" class="form-label">Quantidade:</label>
+            <input type='number' name='quantidade' value="1" min="1" max="{{equipamento.quantidade_disponivel}}" class="form-control" required/>
+        </div>
+        <div class="col-sm-12 mb-3">
+            <label for="espaco_id" class="form-label">Espaço:</label>
+            <select name='espaco_id' class="form-select">
+                {{#each espacos}}
+                    <option value="{{this.id}}">{{this.nome}} — {{this.localizacao}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-sm-12">
+            <a href="/"><button type="button" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</button></a>
+            <button type="submit" class="btn btn-success"><i class="bi bi-calendar-check"></i> Confirmar reserva</button>
+        </div>
+    </form>
+
+{{else}}
+    <p>Equipamento indisponível para reserva.</p>
+    <a href="/"><button type="button" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</button></a>
+{{/if}}

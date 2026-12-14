@@ -1,0 +1,13 @@
+<h2 class="titulo">Alteração de Quantidade Disponível</h2>
+<br>
+<p><b>Equipamento: </b>{{nome}}</p>
+<form method='POST' action='/equipamento/altera/{{id}}' class="row">
+    <div class="col-sm-12 mb-3">
+        <label for="quantidade_disponivel" class="form-label">Quantidade disponível</label>
+        <input type='number' name='quantidade_disponivel' value="{{quantidade_disponivel}}" min="0" class="form-control" required/>
+    </div>
+    <div class="col-sm-12">
+        <a href="/equipamento/consulta/{{id}}"><button type="button" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</button></a>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Salvar</button>
+    </div>
+</form>
